@@ -1,5 +1,7 @@
 # dmgt911
 
+The GT9271 (ten fingers, the same registers; the 8" and 10" panels of Waveshare) is taken too.
+
 A driver of the capacitive touch controller **GT911** (Goodix) on I2C: up to 5 contacts, the generic input interface of `dmdrvi`
 (`DMDRVI_IOCTL_INPUT_*`), so what reads a touch panel (`inputd`, `libinput`, `dmview`) reads this one. The chip is polled, nothing runs
 in the background.

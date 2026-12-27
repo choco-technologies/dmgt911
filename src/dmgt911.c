@@ -267,7 +267,8 @@ static bool chip_identify(dmdrvi_context_t context, uint8_t address)
     uint8_t id[4] = { 0 };
     if (reg_read_at(context, address, REG_PRODUCT_ID, id, sizeof(id)) != 0)
         return false;
-    return id[0] == '9' && id[1] == '1' && id[2] == '1';
+    /* the GT911, and the GT9271 (the ten-finger one of the family, with the same registers) */
+    return memcmp(id, "911", 3) == 0 || memcmp(id, "9271", 4) == 0;
 }
 
 /* Reset the chip (when there is a line for it), find it, read what it says about itself and clear its status */
