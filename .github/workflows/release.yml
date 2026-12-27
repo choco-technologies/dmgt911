@@ -88,6 +88,9 @@ jobs:
           ls -la packages/
 
       - name: Add release notes and create release archives
+        env:
+          # not pasted into the script: quotes in the notes would break the shell
+          RELEASE_BODY: ${{ github.event.release.body }}
         run: |
           set -e
           BUILD_DIR="build_$ARCH_DIR_NAME"
@@ -107,7 +110,7 @@ jobs:
             pkg=$(basename "$pkg_dir")
             echo "$pkg" >> package-names.txt
 
-            echo "${{ github.event.release.body }}" > "${pkg_dir}RELEASE_NOTES.txt"
+            printf '%s\n' "$RELEASE_BODY" > "${pkg_dir}RELEASE_NOTES.txt"
             (cd "$pkg_dir" && zip -r "${OLDPWD}/${pkg}-${TAG}-${ARCH_DIR_NAME}.zip" .)
           done
 
